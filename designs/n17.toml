@@ -1,0 +1,14 @@
+# MD5 N17 register-binding design (E291 padm9/padm8 ZEROCHK (n17_ohne_bindung.txt))
+[design]
+name = "n17_e291"
+spec = "md5"
+steps = 17
+bindings = ""
+
+[provenance]
+source = "designs/sources.txt"
+line = 2
+sha256 = "55e6d5857ff82d1ca6ce0dc87fc3dfe67b954c58108069c050151265efee50aa"
+origin = "E291 padm9/padm8 ZEROCHK (n17_ohne_bindung.txt)"
+selection = "unbound"
+selection_score = "None"

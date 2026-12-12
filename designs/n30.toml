@@ -1,0 +1,17 @@
+# MD5 N30 register-binding design (E289 hand solver (z30.c))
+[design]
+name = "n30_zero_s5"
+spec = "md5"
+steps = 30
+bindings = "Q5=Z Q6=Z Q7=TF Q12=Z Q13=O Q15=Z Q16=TB Q21=TF Q22=O Q23=O Q25=TF"
+
+[provenance]
+source = "designs/sources.txt"
+line = 15
+sha256 = "55e6d5857ff82d1ca6ce0dc87fc3dfe67b954c58108069c050151265efee50aa"
+origin = "E289 hand solver (z30.c)"
+
+[forced]
+free = ["Q0"]
+core = [["Q24", "Q10"]]
+residuals = [["C24", "C18"]]

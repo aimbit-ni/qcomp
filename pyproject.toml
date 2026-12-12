@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qcomp"
+version = "0.3.0"
+description = "Automated algebraic preimage solver compiler for step-reduced MD5 and MD4 in the Q-parametrization"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Nikolaos Ioannidis"},
+]
+dependencies = []
+
+[project.scripts]
+qcomp = "qcomp.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["qcomp*"]
+
+[tool.setuptools.package-data]
+qcomp = ["runtime/*", "reference/*"]

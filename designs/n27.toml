@@ -1,0 +1,14 @@
+# MD5 N27 register-binding design (E291 padm9/padm8 ZEROCHK (n27_cold_9.txt))
+[design]
+name = "n27_e291"
+spec = "md5"
+steps = 27
+bindings = "Q2=Z Q3=O Q4=Z Q8=Z Q9=O Q13=O Q15=TF Q18=TB Q19=TB Q22=TB"
+
+[provenance]
+source = "designs/sources.txt"
+line = 12
+sha256 = "55e6d5857ff82d1ca6ce0dc87fc3dfe67b954c58108069c050151265efee50aa"
+origin = "E291 padm9/padm8 ZEROCHK (n27_cold_9.txt)"
+selection = "padm9 score"
+selection_score = "3.5"

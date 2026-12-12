@@ -1,0 +1,16 @@
+# Canonical register-binding provenance catalog for qcomp MD5 designs (N17-N31)
+n17_e291 steps=17 spec=md5 | (unbound)
+n18_e291 steps=18 spec=md5 | (unbound)
+n19_e291 steps=19 spec=md5 | (unbound)
+n20_e291 steps=20 spec=md5 | (unbound)
+n21_e291 steps=21 spec=md5 | (unbound)
+n22_e291 steps=22 spec=md5 | (unbound)
+n23_e291 steps=23 spec=md5 | Q0=TF Q1=O Q2=O Q4=TB Q5=Z Q8=Z Q9=O Q11=O Q14=Z Q16=Z
+n24_e291 steps=24 spec=md5 | Q0=TF Q6=TB Q9=Z Q10=TB Q13=TF Q15=TF Q16=TF Q18=TB Q19=O
+n25_e291 steps=25 spec=md5 | Q0=O Q1=O Q2=TB Q3=Z Q8=O Q9=TB Q14=Z Q15=Z Q17=Z Q18=O Q20=Z
+n26_e291 steps=26 spec=md5 | Q3=O Q5=Z Q7=O Q8=TB Q10=Z Q13=Z Q14=O Q16=TF Q17=TF Q18=TF Q21=O
+n27_e291 steps=27 spec=md5 | Q2=Z Q3=O Q4=Z Q8=Z Q9=O Q13=O Q15=TF Q18=TB Q19=TB Q22=TB
+n28_e291 steps=28 spec=md5 | Q2=O Q3=O Q4=Z Q6=TF Q13=Z Q14=O Q16=O Q17=O Q19=O Q20=TB Q22=TF
+n29_zero_s4 steps=29 spec=md5 | Q7=Z Q8=O Q12=Z Q13=O Q15=Z Q16=O Q18=O Q19=TB Q20=TB Q22=TF Q23=O
+n30_zero_s5 steps=30 spec=md5 | Q5=Z Q6=Z Q7=TF Q12=Z Q13=O Q15=Z Q16=TB Q21=TF Q22=O Q23=O Q25=TF
+n31_zero_s8 steps=31 spec=md5 | Q1=TB Q12=O Q13=TB Q16=TB Q19=O Q20=O Q22=TF Q23=O Q25=TF

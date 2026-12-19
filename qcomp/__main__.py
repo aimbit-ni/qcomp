@@ -7,6 +7,7 @@
     python3 -m qcomp run       --solver DIR/solver --target HEX --seconds S [--seed 1] [--out run.jsonl] [ARG=V ...]
     python3 -m qcomp verify    RUN.jsonl [--limit K] [--out verify.jsonl]
     python3 -m qcomp check-language FILE ...
+    python3 -m qcomp synth analyze|gen|build SPEC.json [--out PATH]
 
 A design file with explicit [forced] choices is compiled as given; ``calibrate`` ignores them and chooses free words,
 core and residuals by tearing + measurement. Output directories and files are never overwritten.
@@ -25,6 +26,7 @@ from .codegen_c import generate
 from .design import load_design
 from .plan import build_plan
 from .report import language_check
+from .synth import compile_c, describe_plan, emit_c_for_plan, synthesize_spec
 from .verify import main as verify_main
 
 
@@ -63,6 +65,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("rest", nargs=argparse.REMAINDER)
     p = sub.add_parser("check-language")
     p.add_argument("files", nargs="+", type=Path)
+    p = sub.add_parser("synth")
+    p.add_argument("synth_cmd", choices=("analyze", "gen", "build"))
+    p.add_argument("spec", type=Path)
+    p.add_argument("--out", type=Path)
     a = ap.parse_args(argv)
     if a.cmd == "plan":
         text = json.dumps(build_plan(load_design(a.design)).to_json(), indent=1, sort_keys=True) + "\n"
@@ -96,6 +102,23 @@ def main(argv: list[str] | None = None) -> int:
                 bad += 1
                 print(f"{f}:{hit['line']}: '{hit['match']}' -> {hit['hint']}")
         return 1 if bad else 0
+    if a.cmd == "synth":
+        plan = synthesize_spec(a.spec)
+        if a.synth_cmd == "analyze":
+            print(describe_plan(plan))
+            return 0
+        if a.out is None:
+            raise SystemExit("--out is required for synth gen/build")
+        if a.synth_cmd == "gen":
+            _new_file(a.out).write_text(emit_c_for_plan(plan))
+            return 0
+        if a.synth_cmd == "build":
+            c_path = _new_file(a.out.with_suffix(".c"))
+            bin_path = _new_file(a.out)
+            c_path.write_text(emit_c_for_plan(plan))
+            compile_c(c_path, bin_path)
+            print(describe_plan(plan))
+            return 0
     return 2
 
 

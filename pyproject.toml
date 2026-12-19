@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qcomp"
-version = "0.3.0"
+version = "0.4.0"
 description = "Automated algebraic preimage solver compiler for step-reduced MD5 and MD4 in the Q-parametrization"
 readme = "README.md"
 license = {text = "MIT"}

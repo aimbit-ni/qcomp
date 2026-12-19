@@ -1,0 +1,21 @@
+{
+  "name": "ring_selector_crt_md5_core",
+  "kind": "ring_selector",
+  "modulus": "0xFFFFFFFF",
+  "crt_prime": 65537,
+  "selector_gate": {
+    "op": "F",
+    "selector": "u",
+    "y_sym": "Y",
+    "z_sym": "Z",
+    "mask_expr": "Y ^ Z",
+    "base_expr": "Z"
+  },
+  "ring_terms": [
+    {"sign": 1, "rot": 0},
+    {"sign": -1, "rot": 7},
+    {"sign": 1, "rot": 17}
+  ],
+  "max_weight": 20,
+  "description": "Ring-linear selector-bit core over Z/(2^32-1)Z: (1 - 2^7 + 2^17) * (u & D) + C0 == R (mod 2^32-1), synthesized as Half-Split mod-65537 CRT Sparse Join"
+}

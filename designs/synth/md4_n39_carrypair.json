@@ -1,0 +1,13 @@
+{
+  "name": "md4_n39_carrypair",
+  "hash": "md4",
+  "steps": 39,
+  "params": ["c"],
+  "bindings": {
+    "Q16": "c", "Q17": "c", "Q18": "c",
+    "Q20": "c", "Q21": "c", "Q22": "c",
+    "Q24": "c", "Q25": "c", "Q26": "c",
+    "Q28": "c", "Q29": "c", "Q30": "c"
+  },
+  "description": "MD4 N=39 M+4=c CarryPair binding family (synthesizes automatic Kogge-Stone borrow Bit-DP)"
+}

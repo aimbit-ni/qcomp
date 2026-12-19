@@ -1,6 +1,6 @@
 # qcomp
 
-`qcomp` (v0.3) is a zero-dependency Python compiler that translates declarative step-register bindings (`Z`, `O`, `TB`, `TF`) for step-reduced MD5 and MD4 compression functions into calibrated, self-verifying C11/GNU11 preimage solvers.
+`qcomp` (v0.4) is a zero-dependency Python compiler that translates declarative step-register bindings (`Z`, `O`, `TB`, `TF`) for step-reduced MD5 and MD4 compression functions into calibrated, self-verifying C11/GNU11 preimage solvers, including automatic synthesis (`qcomp.synth`) of branchless Kogge–Stone Carry/Borrow Bit-DP automata (`MD4 N=36..39`), kernel-free ARM64 NEON direct peelers (`MD4 N=44`), 2-cone L2-bucketed MITM joins (`MD4 N=45`), and Half-Split `mod 65537` CRT sparse selector joins.
 
 ## Compiler Pipeline
 
@@ -33,6 +33,10 @@ python3 -m qcomp verify out/n29_run.jsonl --out out/n29_verify.jsonl
 
 # Automatic tearing + measurement-based calibration (ignores [forced]; works for all n17..n31)
 python3 -m qcomp calibrate --design designs/n28.toml --out out/n28_cal --screen 8 --seconds 2 --tune 4
+
+# Declarative synthesis of Bit-DP (MD4 N39), Direct+NEON (MD4 N44), 2-Cone MITM (MD4 N45), and Half-Split CRT Join
+python3 -m qcomp synth analyze designs/synth/md4_n39_carrypair.json
+python3 -m qcomp synth build   designs/synth/md4_n44_g44w.json --out /tmp/qcomp_md4_n44
 ```
 
 Compiler selection defaults to `$CC` (or `cc`/`gcc`/`clang`). On macOS/ARM64 `-march=native` is omitted by default (opt in with `QCOMP_NATIVE=1`; opt out on x86-64 with `QCOMP_NATIVE=0`).
@@ -70,20 +74,19 @@ Note: At N31, `qcomp` is **1.17× slower** in total wall time than the hand-tune
 
 ## Repository Contents
 
-- `qcomp/` — compiler package, C runtime headers (`qcomp/runtime/`), and bundled independent reference implementations (`qcomp/reference/reduced_md5_reference.py`, `qcomp/reference/reduced_md4_reference.py`)
-- `designs/` — 15 MD5 register-binding designs (`n17.toml`–`n31.toml`) and provenance catalog (`sources.txt`)
+- `qcomp/` — compiler package, multi-pass declarative synthesizer (`qcomp/synth/`), C runtime headers (`qcomp/runtime/`), and bundled independent reference implementations (`qcomp/reference/reduced_md5_reference.py`, `qcomp/reference/reduced_md4_reference.py`)
+- `designs/` — 15 MD5 register-binding designs (`n17.toml`–`n31.toml`), declarative MD4 & CRT synthesis specs (`designs/synth/*.json`), and provenance catalog (`sources.txt`)
 - `tests/` — `unittest` suite covering IR rules, `mod 2^32 - 1` linear algebra, specifications, tearing, core couplings, C codegen, direct plans, controls, and runtime filters
 
 ## Related Repositories
 
-- [`aimbit-ni/step-reduced-hash-preimages`](https://github.com/aimbit-ni/step-reduced-hash-preimages) — unified 44-family archive (512 verified preimages, 65 live CPU solvers, single-file `mini_verify.py`)
+- [`aimbit-ni/step-reduced-hash-preimages`](https://github.com/aimbit-ni/step-reduced-hash-preimages) — unified 44-family archive (606 verified preimages, 80 live CPU solvers, single-file `mini_verify.py`)
 - [`aimbit-ni/md5-step-reduced-preimages`](https://github.com/aimbit-ni/md5-step-reduced-preimages) — verified compression-function (up to 33/64 steps) and Merkle–Damgård padded (up to 31/64 steps) MD5 preimages and standalone solvers
 - [`aimbit-ni/md4-step-reduced-preimages`](https://github.com/aimbit-ni/md4-step-reduced-preimages) — verified compression-function and padded MD4 preimages up to 45/48 steps (93.75%)
 
 ## Scope
 
-- Targets the step-reduced compression function (`N = 17..31` for the bundled MD5 designs): raw 64-byte block (512 free bits), no padding, standard IV, pre-feed-forward state `(A, B, C, D)`.
-- Includes the `md4` specification (`qcomp/spec.py`, `qcomp/reference/reduced_md4_reference.py`) without prebuilt MD4 design files in `designs/`.
+- Targets the step-reduced compression function (`N = 17..31` for the bundled MD5 designs and `N = 36..45` via `designs/synth/` for MD4): raw 64-byte block (512 free bits), no padding, standard IV, pre-feed-forward state `(A, B, C, D)`.
 
 ## Citation
 

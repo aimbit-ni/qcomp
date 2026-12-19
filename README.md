@@ -76,8 +76,9 @@ Note: At N31, `qcomp` is **1.17× slower** in total wall time than the hand-tune
 
 ## Related Repositories
 
-- [`aimbit-ni/md5-step-reduced-preimages`](https://github.com/aimbit-ni/md5-step-reduced-preimages) — verified compression-function (up to 33 steps) and Merkle–Damgård padded (up to 31 steps) MD5 preimages and standalone solvers
-- [`aimbit-ni/md4-step-reduced-preimages`](https://github.com/aimbit-ni/md4-step-reduced-preimages) — verified compression-function and padded MD4 preimages (up to 35 steps)
+- [`aimbit-ni/step-reduced-hash-preimages`](https://github.com/aimbit-ni/step-reduced-hash-preimages) — unified 44-family archive (512 verified preimages, 65 live CPU solvers, single-file `mini_verify.py`)
+- [`aimbit-ni/md5-step-reduced-preimages`](https://github.com/aimbit-ni/md5-step-reduced-preimages) — verified compression-function (up to 33/64 steps) and Merkle–Damgård padded (up to 31/64 steps) MD5 preimages and standalone solvers
+- [`aimbit-ni/md4-step-reduced-preimages`](https://github.com/aimbit-ni/md4-step-reduced-preimages) — verified compression-function and padded MD4 preimages up to 45/48 steps (93.75%)
 
 ## Scope
 

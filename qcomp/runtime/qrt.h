@@ -3,6 +3,9 @@
  * hash set, strict key=value argument parsing, monotonic/CPU clocks and a minimal JSON line writer. */
 #ifndef QRT_H
 #define QRT_H
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <errno.h>
 #include <stdint.h>
 #include <stdio.h>

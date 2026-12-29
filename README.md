@@ -78,11 +78,9 @@ Note: At N31, `qcomp` is **1.17× slower** in total wall time than the hand-tune
 - `designs/` — 15 MD5 register-binding designs (`n17.toml`–`n31.toml`), declarative MD4 & CRT synthesis specs (`designs/synth/*.json`), and provenance catalog (`sources.txt`)
 - `tests/` — `unittest` suite covering IR rules, `mod 2^32 - 1` linear algebra, specifications, tearing, core couplings, C codegen, direct plans, controls, and runtime filters
 
-## Related Repositories
+## Related Repository
 
-- [`aimbit-ni/step-reduced-hash-preimages`](https://github.com/aimbit-ni/step-reduced-hash-preimages) — unified 44-family archive (696 verified preimages, 80 live CPU solvers, single-file `mini_verify.py`)
-- [`aimbit-ni/md5-step-reduced-preimages`](https://github.com/aimbit-ni/md5-step-reduced-preimages) — verified compression-function (up to 33/64 steps) and Merkle–Damgård padded (up to 31/64 steps) MD5 preimages and standalone solvers
-- [`aimbit-ni/md4-step-reduced-preimages`](https://github.com/aimbit-ni/md4-step-reduced-preimages) — verified compression-function and padded MD4 preimages up to 45/48 steps (93.75%)
+- [`aimbit-ni/step-reduced-hash-preimages`](https://github.com/aimbit-ni/step-reduced-hash-preimages) — unified 44-family archive (`696` verified preimages, `80+` live CPU solvers, single-file `mini_verify.py`), including the flagship [`families/md5/`](https://github.com/aimbit-ni/step-reduced-hash-preimages/tree/main/families/md5) (up to `33/64` unpadded & `31/64` padded) and [`families/md4/`](https://github.com/aimbit-ni/step-reduced-hash-preimages/tree/main/families/md4) (up to `45/48` = `93.75%` unpadded & padded) packages
 
 ## Scope
 
